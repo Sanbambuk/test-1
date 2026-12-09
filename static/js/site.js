@@ -18,6 +18,11 @@
     nav.addEventListener("click", function (e) {
       if (e.target.closest("a")) { nav.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); document.body.classList.remove("nav-open"); }
     });
+    document.addEventListener("click", function (e) {
+      if (!nav.classList.contains("is-open")) return;
+      if (e.target.closest("#nav") || e.target.closest(".burger")) return;
+      nav.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); document.body.classList.remove("nav-open");
+    });
   }
 
   // копіювання реквізитів в 1 клік
@@ -147,7 +152,7 @@
           }
         })
         .catch(function () {
-          statusEl.textContent = "Це тестова версія сайту, заявки тут не приймаються. Зателефонуйте: +380 93 455 45 56.";
+          statusEl.textContent = "Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте нам.";
           statusEl.className = "form-status fail";
         })
         .finally(function () { submitBtn.disabled = false; });
@@ -238,16 +243,23 @@
   var slides = box.querySelectorAll(".hero-slide");
   if (slides.length < 2) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  // решту фото підвантажуємо по черзі, а не всі одразу
-  function load(i) { var el = slides[i % slides.length], src = el.getAttribute("data-src"); if (src) { el.src = src; el.removeAttribute("data-src"); } }
+  // решту фото підвантажуємо по черзі, а не всі одразу, заздалегідь (щоб на показі не було чорного кадру)
+  function load(i) { var el = slides[i % slides.length].querySelector("img"), src = el && el.getAttribute("data-src"); if (src) { el.src = src; el.removeAttribute("data-src"); } }
   load(1);
+  (function preloadRest() {
+    var i = 2;
+    var t = setInterval(function () {
+      if (i >= slides.length) { clearInterval(t); return; }
+      load(i); i++;
+    }, 350);
+  })();
   var cap = box.querySelector(".hero-caption"), bar = box.querySelector(".hero-progress i");
   var cur = 0, timer = null, DELAY = 5000;
   function runBar() { bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run"); }
   function show(n) {
     slides[cur].classList.remove("is-active");
     cur = n;
-    load(cur); load(cur + 1);
+    load(cur); load(cur + 1); load(cur + 2);
     slides[cur].classList.add("is-active");
     cap.classList.add("is-out");
     setTimeout(function () { cap.textContent = slides[cur].getAttribute("data-caption"); cap.classList.remove("is-out"); }, 700);
