@@ -4,13 +4,19 @@
   // мобільне меню
   var burger = document.querySelector(".burger");
   var nav = document.getElementById("nav");
+  var header = document.querySelector(".site-header");
+  function setHeaderH() { if (header) document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px"); }
+  setHeaderH();
+  window.addEventListener("resize", setHeaderH);
   if (burger && nav) {
     burger.addEventListener("click", function () {
+      setHeaderH();
       var open = nav.classList.toggle("is-open");
       burger.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("nav-open", open);
     });
     nav.addEventListener("click", function (e) {
-      if (e.target.closest("a")) { nav.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); }
+      if (e.target.closest("a")) { nav.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); document.body.classList.remove("nav-open"); }
     });
   }
 
@@ -112,7 +118,7 @@
 
     document.addEventListener("click", function (e) {
       var t = e.target.closest("[data-lead]");
-      if (t) { e.preventDefault(); if (nav) nav.classList.remove("is-open"); openModal(t.dataset.lead); }
+      if (t) { e.preventDefault(); if (nav) nav.classList.remove("is-open"); document.body.classList.remove("nav-open"); openModal(t.dataset.lead); }
     });
     modal.querySelector("[data-close]").addEventListener("click", closeModal);
     modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
