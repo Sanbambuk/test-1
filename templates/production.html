@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Власне виробництво — Консенсус ТМ{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Навігація"><a href="{% url 'home' %}">Головна</a> / <span>Власне виробництво</span></nav>
+    <h1>Власне виробництво</h1>
+    <p class="lead">Електрощитове обладнання, металоконструкції та вузли обліку виготовляємо на власних потужностях і поставляємо на свої та сторонні об'єкти.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#" data-lead="Замовлення виробництва">Замовити виготовлення</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Виробничі потужності</h2>
+    <ul class="prod-list plain">
+      {% for c in capabilities %}
+      <li class="prod">
+        {% if c.image %}<img src="{{ c.image.url }}" alt="{{ c.title }}" loading="lazy" width="1600" height="1000">{% endif %}
+        <div>
+          <h3>{{ c.title }}</h3>
+          <p>{{ c.description }}</p>
+          <ul class="works">{% for f in c.features_list %}<li>{{ f }}</li>{% endfor %}</ul>
+        </div>
+      </li>
+      {% empty %}<li class="empty">Потужності додаються через адмінку.</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <h2>Як ми контролюємо якість</h2>
+    <ol class="steps">
+      {% for s in steps %}
+      <li><h3>{{ s.title }}</h3><p>{{ s.description }}</p></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap cta-band">
+    <div><h2>Потрібен щит, лоток або вузол обліку?</h2><p class="section-lead">Подивіться готові вироби в каталозі або надішліть своє креслення.</p></div>
+    <div class="hero-actions"><a class="btn btn-primary" href="{% url 'catalog' %}">До каталогу</a><a class="btn btn-ghost" href="#" data-lead="Запит за кресленням (виробництво)">Надіслати креслення</a></div>
+  </div>
+</section>
+{% endblock %}

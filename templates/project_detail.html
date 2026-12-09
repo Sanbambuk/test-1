@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} — Консенсус ТМ{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Навігація"><a href="{% url 'home' %}">Головна</a> / <a href="{% url 'home' %}#projects">Проєкти</a> / <span>{{ project.title }}</span></nav>
+    {% if project.badge_text %}<span class="badge">{{ project.badge_text }}</span>{% endif %}
+    <h1>{{ project.title }}</h1>
+    <p class="lead">{{ project.address }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap detail-grid">
+    <div>
+      {% if project.cover %}<img class="detail-cover" src="{{ project.cover.url }}" alt="{{ project.title }}" width="1600" height="1000">{% endif %}
+      {% if project.description %}<p class="detail-text">{{ project.description }}</p>{% endif %}
+      <h2 class="h3">Виконані роботи «Консенсус ТМ»</h2>
+      <ul class="works">
+        {% for w in project.works_list %}<li>{{ w }}</li>{% empty %}<li class="muted">Перелік робіт буде додано.</li>{% endfor %}
+      </ul>
+    </div>
+    <aside class="facts">
+      <dl>
+        <dt>Адреса</dt><dd>{{ project.address }}</dd>
+        {% if project.badge_text %}<dt>Забудовник-партнер</dt><dd>{{ project.badge_text }}</dd>{% endif %}
+        <dt>Площа</dt><dd>{{ project.area|default:"—" }}</dd>
+        <dt>Терміни</dt><dd>{{ project.term|default:"—" }}</dd>
+      </dl>
+      <button type="button" class="btn btn-primary btn-block" data-lead="Замовити схожий проєкт: {{ project.title }}">Замовити схожий проєкт</button>
+      {% if project.site_link %}<a class="btn btn-ghost btn-block site-btn" href="{{ project.site_link }}" target="_blank" rel="noopener">Перейти на сайт забудовника / комплексу ↗</a>{% endif %}
+    </aside>
+  </div>
+</section>
+
+{% if photos %}
+<section class="section section-alt">
+  <div class="wrap">
+    <h2>Фотогалерея</h2>
+    <ul class="grid grid-3 plain gallery">
+      {% for ph in photos %}
+      <li><a href="{{ ph.image.url }}" target="_blank" rel="noopener"><img src="{{ ph.image.url }}" alt="{{ project.title }}: {{ ph.caption }}" loading="lazy" width="1600" height="1000"></a>
+      {% if ph.caption %}<p class="cap">{{ ph.caption }}</p>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{% if others %}
+<section class="section">
+  <div class="wrap">
+    <h2>Інші об'єкти</h2>
+    <ul class="grid grid-cards plain">
+      {% for p in others %}{% include "partials/_project_card.html" %}{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

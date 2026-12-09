@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% load ui %}
+{% load static %}
+{% block content %}
+
+<section class="hero" id="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Проєктуємо та монтуємо електромережі й інженерні системи по всій Україні</h1>
+      <p class="hero-line">Від технічних умов до введення в експлуатацію</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="tel:+380934554556">Отримати консультацію</a>
+        <a class="btn btn-ghost" href="#projects">Дивитися об'єкти</a>
+      </div>
+      <ul class="hero-facts">
+        <li><strong>17+</strong> років досвіду</li>
+        <li><strong>200+</strong> виконаних об'єктів</li>
+        <li><strong>35+</strong> працівників у штаті</li>
+      </ul>
+    </div>
+    {% if hero_slides %}
+    <figure class="hero-photo" id="hero-slides">
+      <div class="hero-photo-frame">
+        {% for p in hero_slides %}
+        <img class="hero-slide{% if forloop.first %} is-active{% endif %}" {% if forloop.first %}src{% else %}data-src{% endif %}="{{ p.cover.url }}" alt="{{ p.title }}" decoding="async" data-caption="{{ p.title }}{% if p.developer %} · {{ p.developer.name }}{% endif %}"{% if forloop.first %} fetchpriority="high"{% endif %}>
+        {% endfor %}
+        <span class="hero-progress" aria-hidden="true"><i></i></span>
+      </div>
+      <figcaption><span class="hero-caption">{{ hero_slides.0.title }}{% if hero_slides.0.developer %} · {{ hero_slides.0.developer.name }}{% endif %}</span></figcaption>
+    </figure>
+    {% else %}
+    <svg class="blueprint" viewBox="0 0 440 420" role="img" aria-label="Схематичне креслення фасаду будівлі">
+      <g fill="none" stroke="#0284C7" stroke-width="1.4">
+        <rect x="70" y="60" width="230" height="300" fill="rgba(14,165,233,.12)"/>
+        <rect x="300" y="140" width="80" height="220" fill="rgba(14,165,233,.07)"/>
+        <path d="M70 360H380M40 360H60"/>
+        <g stroke="rgba(3,105,161,.45)">
+          <path d="M100 100h40v34h-40zM160 100h40v34h-40zM220 100h40v34h-40z"/>
+          <path d="M100 160h40v34h-40zM160 160h40v34h-40zM220 160h40v34h-40z"/>
+          <path d="M100 220h40v34h-40zM160 220h40v34h-40zM220 220h40v34h-40z"/>
+          <path d="M100 280h40v34h-40zM220 280h40v34h-40z"/>
+          <path d="M320 180h40v34h-40zM320 240h40v34h-40zM320 300h40v34h-40z"/>
+          <path d="M160 360v-60h40v60"/>
+        </g>
+        <g stroke-dasharray="4 4" stroke="#0369A1">
+          <path d="M70 60V30M300 60V30M300 140V30M380 140V30"/>
+        </g>
+        <path d="M70 36H300M300 36H380" stroke="#0369A1"/>
+        <path d="M40 60V360" stroke="#0369A1"/>
+        <path d="M36 60h8M36 360h8M70 32v8M300 32v8M380 32v8" stroke="#0369A1"/>
+      </g>
+      <g fill="#0369A1" font-family="Onest, sans-serif" font-size="13">
+        <text x="160" y="28" text-anchor="middle">А–А</text>
+        <text x="340" y="28" text-anchor="middle">Б</text>
+        <text x="22" y="215" transform="rotate(-90 22 215)" text-anchor="middle">h = 100%</text>
+      </g>
+      <g fill="#0284C7"><circle cx="130" cy="333" r="4"/><circle cx="260" cy="333" r="4"/></g>
+      <path d="M130 333H260" stroke="#0284C7" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="195" y="326" fill="#0284C7" text-anchor="middle" font-family="Onest, sans-serif" font-size="12">електромережі</text>
+    </svg>
+    {% endif %}
+  </div>
+</section>
+
+<section class="turnkey" id="turnkey">
+  <div class="wrap">
+    <h2>Об'єкт під ключ</h2>
+    <p class="section-lead">Один підрядник веде об'єкт від креслення до ввімкненого світла. Ви отримуєте швидко готову систему.</p>
+    <ol class="tk-steps">
+      <li class="tk-step"><span class="tk-num" aria-hidden="true">1</span><h3>Проєктуємо</h3><p>Розробляємо документацію стадій П та Р під завдання замовника.</p></li>
+      <li class="tk-step"><span class="tk-num" aria-hidden="true">2</span><h3>Погоджуємо</h3><p>Проходимо погодження із замовником, мережевими та експлуатуючими організаціями.</p></li>
+      <li class="tk-step"><span class="tk-num" aria-hidden="true">3</span><h3>Виготовляємо</h3><p>Збираємо обладнання та металоконструкції на власному виробництві, без посередників і черг.</p></li>
+      <li class="tk-step"><span class="tk-num" aria-hidden="true">4</span><h3>Монтуємо</h3><p>Власні бригади ведуть монтаж за проєктом, без лишніх дзвінків.</p></li>
+      <li class="tk-step"><span class="tk-num" aria-hidden="true">5</span><h3>Здаємо</h3><p>Випробування, документація, запуск. Ви приймаєте об'єкт, який уже працює.</p></li>
+    </ol>
+    <a class="btn btn-primary tk-cta" href="#" data-lead="Об'єкт під ключ (головна сторінка)">Обговорити ваш об'єкт</a>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <h2>Що ми робимо</h2>
+    <p class="section-lead">Усі етапи виконуються силами компанії, без субпідрядників.</p>
+    <ul class="grid grid-4 plain">
+      {% for s in services %}
+      <li class="tile">
+        <span class="tile-icon" aria-hidden="true">{{ s.icon|icon }}</span>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.description }}</p>
+      </li>
+      {% empty %}<li class="empty">Послуги додаються через адмінку.</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt" id="projects">
+  <div class="wrap">
+    <h2>Об'єкти, на яких ми працюємо</h2>
+    <div class="filter-status" id="project-filter-status" hidden>
+      <span>Показано об'єкти замовника: <strong id="project-filter-name"></strong></span>
+      <button type="button" class="link-btn" id="project-filter-reset">Показати всі</button>
+    </div>
+    <ul class="grid grid-cards plain" id="project-grid">
+      {% for p in projects %}{% include "partials/_project_card.html" %}
+      {% empty %}<li class="empty">Об'єкти ще не додані.</li>{% endfor %}
+    </ul>
+    <p class="empty" id="project-empty" hidden>У цього замовника поки немає об'єктів на сайті.</p>
+  </div>
+</section>
+
+{% comment %}Блок «Наші замовники та партнери» прибрано з сайту за запитом. Щоб повернути — видаліть цей коментар і закриваючий тег endcomment нижче.
+<section class="section" id="partners">
+  <div class="wrap">
+    <h2>Наші замовники та партнери</h2>
+    <p class="section-lead">Натисніть на картку, щоб побачити об'єкти цього замовника, або перейдіть на його сайт.</p>
+    <ul class="partners plain">
+      {% for pt in partners %}
+      <li class="partner-wrap">
+        <button type="button" class="partner" data-partner="{{ pt.slug }}" data-name="{{ pt.name }}" aria-pressed="false" title="Показати об'єкти: {{ pt.name }}">
+          {% if pt.logo %}<img src="{{ pt.logo.url }}" alt="{{ pt.name }}">{% else %}<span class="partner-name">{{ pt.name }}</span>{% endif %}
+          <span class="partner-count">{% with n=pt.projects.count %}{% if n == 0 %}{{ pt.role|default:"Партнер" }}{% elif n == 1 %}1 об'єкт{% else %}{{ n }} об'єктів{% endif %}{% endwith %}</span>
+        </button>
+        {% if pt.website %}<a class="partner-site" href="{{ pt.website }}" target="_blank" rel="noopener" aria-label="Сайт {{ pt.name }} (нова вкладка)">Сайт ↗</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endcomment %}
+
+<section class="section" id="departments">
+  <div class="wrap">
+    <h2>Відділи компанії</h2>
+    <p class="section-lead">Звертайтеся напряму до потрібного відділу.</p>
+    <ul class="grid grid-3 dept-grid plain">
+      {% for d in departments %}
+      <li class="dept">
+        <h3><span class="tile-icon" aria-hidden="true">{{ d.icon|icon }}</span> {{ d.name }}</h3>
+        <p>{{ d.description }}</p>
+        {% if d.contact_name %}<p class="dept-person"><span>Контактна особа</span><strong>{{ d.contact_name }}</strong></p>{% endif %}
+        <div class="dept-actions">
+          {% if d.phone %}<a class="btn btn-small" href="{{ d.tel_href }}">{{ d.phone }}</a>{% endif %}
+          {% if d.telegram_href %}<a class="btn btn-small btn-ghost" href="{{ d.telegram_href }}" target="_blank" rel="noopener">Telegram</a>{% endif %}
+          <a class="btn btn-small btn-ghost" href="#" data-lead="Звернення до відділу: {{ d.name }}">Написати</a>
+        </div>
+        {% if d.email %}<p class="muted small"><a href="mailto:{{ d.email }}">{{ d.email }}</a></p>{% endif %}
+      </li>
+      {% empty %}<li class="empty">Відділи додаються через адмінку.</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt" id="production-teaser">
+  <div class="wrap">
+    <div class="head-row">
+      <div><h2>Власне виробництво</h2>
+      <p class="section-lead">Збираємо щитове обладнання та виготовляємо металоконструкції самі, тому контролюємо якість і строки.</p></div>
+      <a class="btn btn-ghost" href="{% url 'production' %}">Про виробництво</a>
+    </div>
+    <ul class="grid grid-3 plain">
+      {% for c in capabilities %}
+      <li class="media-card">
+        {% if c.image %}<img src="{{ c.image.url }}" alt="{{ c.title }}" loading="lazy">{% endif %}
+        <div class="media-body"><h3>{{ c.title }}</h3><p>{{ c.description }}</p></div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt" id="office">
+  <div class="wrap">
+    <h2>Наш офіс</h2>
+    <div class="office-grid">
+      <div class="office-info">
+        <h3>{{ company.name }}</h3>
+        <dl>
+          <dt>Код ЄДРПОУ</dt><dd>{{ company.edrpou }}</dd>
+          {% if company.director %}<dt>Керівник</dt><dd>{{ company.director }}</dd>{% endif %}
+          <dt>Адреса</dt><dd>{{ company.address }}</dd>
+          <dt>Графік роботи</dt><dd>{{ company.work_hours }}{% if company.work_hours_note %}<br><span class="muted">{{ company.work_hours_note }}</span>{% endif %}</dd>
+        </dl>
+        <div class="office-actions">
+          <a class="btn btn-primary" href="{{ company.route_href }}" target="_blank" rel="noopener">Прокласти маршрут у Google Maps</a>
+          <div class="office-msgr">
+            <a class="btn btn-ghost" href="{{ company.tel_href }}">Подзвонити</a>
+            <a class="btn btn-ghost" href="{{ company.telegram_href }}" target="_blank" rel="noopener">Telegram</a>
+            <a class="btn btn-ghost" href="{{ company.viber_href }}">Viber</a>
+            <a class="btn btn-ghost" href="{{ company.whatsapp_href }}" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <div class="map-box">
+        <iframe title="Карта: {{ company.address }}" src="{{ company.map_embed_src }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+    <div class="req-wrap" id="requisites">{% include "partials/_requisites.html" %}</div>
+  </div>
+</section>
+
+{% endblock %}

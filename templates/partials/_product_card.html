@@ -1,0 +1,14 @@
+<li class="pcard product" data-category="{{ pr.category.slug }}">
+  <div class="pcard-photo">{% if pr.image %}<img src="{{ pr.image.url }}" alt="{{ pr.title }}" loading="lazy" width="1600" height="1000">{% endif %}</div>
+  <div class="pcard-body">
+    <span class="badge">{{ pr.category.name }}</span>
+    <h3>{{ pr.title }}</h3>
+    {% if pr.description %}<p class="pcard-addr">{{ pr.description }}</p>{% endif %}
+    {% if full %}
+    <dl class="specs">
+      {% for k, v in pr.spec_list %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}
+    </dl>
+    {% endif %}
+    <button type="button" class="btn btn-small btn-primary" data-lead="Запит ціни: {{ pr.title }}">Запитати ціну / Замовити</button>
+  </div>
+</li>

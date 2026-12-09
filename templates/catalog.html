@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Власний каталог — Консенсус ТМ{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Навігація"><a href="{% url 'home' %}">Головна</a> / <span>Власний каталог</span></nav>
+    <h1>Власний каталог</h1>
+    <p class="lead">Вироби нашого виробництва. Оберіть категорію, перегляньте характеристики й запитайте ціну.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="chips" role="group" aria-label="Категорії">
+      <button type="button" class="chip is-active" data-cat="all" aria-pressed="true">Усі</button>
+      {% for c in categories %}<button type="button" class="chip" data-cat="{{ c.slug }}" aria-pressed="false">{{ c.name }}</button>{% endfor %}
+    </div>
+    <ul class="grid grid-cards plain" id="catalog-grid">
+      {% for pr in products %}{% include "partials/_product_card.html" with full=True %}
+      {% empty %}<li class="empty">Каталог поки порожній.</li>{% endfor %}
+    </ul>
+    <p class="empty" id="catalog-empty" hidden>У цій категорії поки немає виробів.</p>
+  </div>
+</section>
+{% endblock %}

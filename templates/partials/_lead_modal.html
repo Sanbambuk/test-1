@@ -1,0 +1,24 @@
+<dialog id="lead-modal" class="modal" aria-labelledby="lead-title">
+  <form id="lead-form" method="post" action="{% url 'lead_create' %}" novalidate>
+    {% csrf_token %}
+    <button class="modal-x" type="button" data-close aria-label="Закрити">×</button>
+    <h2 id="lead-title">Залишити заявку</h2>
+    <p class="modal-subject">Тема: <strong id="lead-subject-label">Загальне звернення</strong></p>
+    <input type="hidden" name="subject" id="lead-subject" value="Загальне звернення">
+    <input type="hidden" name="source_url" id="lead-source" value="">
+    <label>Ім'я
+      <input type="text" name="name" autocomplete="name" required minlength="2">
+      <span class="err" data-err="name"></span>
+    </label>
+    <label>Телефон
+      <input type="tel" name="phone" autocomplete="tel" placeholder="+38 0__ ___ __ __" required>
+      <span class="err" data-err="phone"></span>
+    </label>
+    <label>Коментар (необов'язково)
+      <textarea name="message" rows="3"></textarea>
+    </label>
+    <p class="form-status" role="status" aria-live="polite"></p>
+    <button class="btn btn-primary" type="submit">Надіслати заявку</button>
+    <p class="muted small">Менеджер зателефонує у робочий час: {{ company.work_hours }}.</p>
+  </form>
+</dialog>

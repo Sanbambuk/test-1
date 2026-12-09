@@ -1,0 +1,16 @@
+<div class="req">
+  <div class="req-head">
+    <h3>Реквізити компанії</h3>
+    <button type="button" class="btn btn-small btn-ghost" data-copy="{{ company.requisites_text }}">Скопіювати реквізити</button>
+  </div>
+  <dl class="req-table">
+    <div><dt>Повна назва</dt><dd>{{ company.name }}</dd></div>
+    <div><dt>Адреса</dt><dd>{{ company.address }}</dd></div>
+    <div><dt>Код ЄДРПОУ</dt><dd>{{ company.edrpou }}</dd></div>
+    {% if company.iban1 %}<div><dt>Рахунок</dt><dd>{{ company.iban1 }} в {{ company.bank1 }}</dd></div>{% endif %}
+    {% if company.vat_cert %}<div><dt>Свідоцтво платника ПДВ №</dt><dd>{{ company.vat_cert }}</dd></div>{% endif %}
+    {% if company.ipn %}<div><dt>ІПН</dt><dd>{{ company.ipn }}</dd></div>{% endif %}
+    {% if company.director %}<div><dt>Керівник</dt><dd>{{ company.director }}</dd></div>{% endif %}
+  </dl>
+  <p class="copy-status small" role="status" aria-live="polite"></p>
+</div>

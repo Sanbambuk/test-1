@@ -1,0 +1,75 @@
+{% load static %}<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=yes">
+<title>{% block title %}Консенсус ТМ{% endblock %}</title>
+<meta name="description" content="{% block description %}Консенсус ТМ: проєктування та монтаж електромереж і інженерних систем під ключ по всій Україні — для енергетики, забудовників і промисловості. Власне виробництво щитового обладнання.{% endblock %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>.intro,.intro-fly{display:none}</style>
+<link rel="icon" type="image/svg+xml" href="{% static 'img/logo-mark-sq.svg' %}">
+<link rel="icon" type="image/png" sizes="192x192" href="{% static 'img/icon-192.png' %}">
+<link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}">
+<link rel="stylesheet" href="{% static 'css/site.css' %}?v=29">
+{% if request.resolver_match.url_name == 'home' %}<script>try{var n=performance.getEntriesByType("navigation")[0],t=n?n.type:"navigate",r=document.referrer&&new URL(document.referrer).origin===location.origin;if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(t==="reload"||!r)){document.documentElement.classList.add("intro-on");history.scrollRestoration="manual";window.scrollTo({top:0,left:0,behavior:"instant"});setTimeout(function(){document.documentElement.classList.remove("intro-on")},6000)}}catch(e){}</script>{% endif %}
+</head>
+<body>
+{% if request.resolver_match.url_name == 'home' %}<div class="intro" id="intro" role="presentation" aria-hidden="true">
+  <p class="intro-sub">Інженерне та загальне будівництво</p>
+  <span class="intro-bar"></span>
+</div>{% endif %}
+<a class="skip" href="#main">До змісту</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="{% url 'home' %}" aria-label="Консенсус ТМ — на головну">{% include "partials/_logo.html" %}</a>
+    <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav id="nav" class="nav" aria-label="Основне меню">
+      <a href="{% url 'home' %}#projects">Проєкти</a>
+      <a href="{% url 'home' %}#departments">Відділи компанії</a>
+      <a href="{% url 'home' %}#production-teaser">Власне виробництво</a>
+      <a href="{% url 'home' %}#office">Наш офіс</a>
+      <a href="{% url 'home' %}#requisites">Контакти</a>
+      <a class="nav-cta" href="tel:+380934554556">Зв'язатися</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">{% block content %}{% endblock %}</main>
+
+<footer class="site-footer" id="contacts-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand foot-logo" href="{% url 'home' %}">{% include "partials/_logo.html" %}</a>
+      <p class="muted">{{ company.footer_text }}</p>
+      <p class="foot-h">{{ company.name }}</p>
+      <p class="muted small">Код ЄДРПОУ: {{ company.edrpou }}{% if company.ipn %} · ІПН {{ company.ipn }}{% endif %}</p>
+      {% if company.vat_cert %}<p class="muted small">Свідоцтво платника ПДВ № {{ company.vat_cert }}</p>{% endif %}
+      {% if company.director %}<p class="muted small">{{ company.director }}</p>{% endif %}
+    </div>
+    <div>
+      <p class="foot-h">Контакти</p>
+      <p><a href="{{ company.tel_href }}">{{ company.phone }}</a></p>
+      {% if company.email %}<p><a href="mailto:{{ company.email }}">{{ company.email }}</a></p>{% endif %}
+      <p class="muted">{{ company.address }}</p>
+      <p class="muted">{{ company.work_hours }}</p>
+      <p><a href="{{ company.route_href }}" target="_blank" rel="noopener">Прокласти маршрут</a></p>
+    </div>
+    <div>
+      <p class="foot-h">Банківські реквізити</p>
+      {% if company.iban1 %}<p class="muted small">{{ company.iban1 }}<br>{{ company.bank1 }}</p>{% endif %}
+      <button type="button" class="btn btn-small btn-ghost" data-copy="{{ company.requisites_text }}">Скопіювати реквізити</button>
+      <p class="copy-status small" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="wrap foot-bottom"><span>© 2026 {{ company.name }}. Усі права захищені.</span></div>
+</footer>
+
+{% include "partials/_lead_modal.html" %}
+<script src="{% static 'js/site.js' %}?v=29" defer></script>
+</body>
+</html>

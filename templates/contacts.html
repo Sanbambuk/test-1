@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Контакти та реквізити — Консенсус ТМ{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Навігація"><a href="{% url 'home' %}">Головна</a> / <span>Контакти</span></nav>
+    <h1>Контакти та реквізити</h1>
+    <p class="lead">Зв'яжіться з нами або скопіюйте реквізити для договору й бухгалтерії.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap office-grid">
+    <div class="office-info">
+      <h3>{{ company.name }}</h3>
+      <dl>
+        <dt>Адреса офісу</dt><dd>{{ company.address }}</dd>
+        <dt>Телефон / факс</dt><dd><a href="{{ company.tel_href }}">{{ company.phone }}</a></dd>
+        {% if company.email %}<dt>E-mail</dt><dd><a href="mailto:{{ company.email }}">{{ company.email }}</a></dd>{% endif %}
+        <dt>Графік роботи</dt><dd>{{ company.work_hours }}</dd>
+      </dl>
+      <div class="office-actions">
+        <a class="btn btn-primary" href="{{ company.route_href }}" target="_blank" rel="noopener">Прокласти маршрут у Google Maps</a>
+        <a class="btn btn-ghost" href="#" data-lead="Звернення зі сторінки «Контакти»">Залишити заявку</a>
+      </div>
+    </div>
+    <div class="map-box"><iframe title="Карта: {{ company.address }}" src="{{ company.map_embed_src }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+  <div class="wrap req-wrap">{% include "partials/_requisites.html" %}</div>
+</section>
+{% endblock %}
