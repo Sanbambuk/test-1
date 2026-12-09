@@ -23,7 +23,9 @@
     <figure class="hero-photo" id="hero-slides">
       <div class="hero-photo-frame">
         {% for p in hero_slides %}
-        <img class="hero-slide{% if forloop.first %} is-active{% endif %}" {% if forloop.first %}src{% else %}data-src{% endif %}="{{ p.cover.url }}" alt="{{ p.title }}" decoding="async" data-caption="{{ p.title }}{% if p.developer %} · {{ p.developer.name }}{% endif %}"{% if forloop.first %} fetchpriority="high"{% endif %}>
+        <a class="hero-slide{% if forloop.first %} is-active{% endif %}" href="{% url 'project_detail' p.slug %}" data-caption="{{ p.title }}{% if p.developer %} · {{ p.developer.name }}{% endif %}" aria-label="{{ p.title }}: детальніше про об'єкт">
+          <img {% if forloop.first %}src{% else %}data-src{% endif %}="{{ p.cover.url }}" alt="{{ p.title }}" decoding="async"{% if forloop.first %} fetchpriority="high"{% endif %}>
+        </a>
         {% endfor %}
         <span class="hero-progress" aria-hidden="true"><i></i></span>
       </div>
