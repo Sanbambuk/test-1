@@ -138,13 +138,16 @@
       <li class="dept">
         <h3><span class="tile-icon" aria-hidden="true">{{ d.icon|icon }}</span> {{ d.name }}</h3>
         <p>{{ d.description }}</p>
-        {% if d.contact_name %}<p class="dept-person"><span>Контактна особа</span><strong>{{ d.contact_name }}</strong></p>{% endif %}
-        <div class="dept-actions">
-          {% if d.phone %}<a class="btn btn-small" href="{{ d.tel_href }}">{{ d.phone }}</a>{% endif %}
-          {% if d.telegram_href %}<a class="btn btn-small btn-ghost" href="{{ d.telegram_href }}" target="_blank" rel="noopener">Telegram</a>{% endif %}
-          <a class="btn btn-small btn-ghost" href="#" data-lead="Звернення до відділу: {{ d.name }}">Написати</a>
+        {% if d.contact_name %}
+        <div class="dept-person-row">
+          <p class="dept-person"><span>Контактна особа</span><strong>{{ d.contact_name }}</strong></p>
+          <p class="dept-contact-line">
+            {% if d.phone %}<a href="{{ d.tel_href }}">тел. {{ d.phone }}</a>{% endif %}
+            {% if d.email %}<a href="mailto:{{ d.email }}">{{ d.email }}</a>{% endif %}
+          </p>
         </div>
-        {% if d.email %}<p class="muted small"><a href="mailto:{{ d.email }}">{{ d.email }}</a></p>{% endif %}
+        {% endif %}
+        {% if d.telegram_href %}<a class="btn btn-small btn-ghost" href="{{ d.telegram_href }}" target="_blank" rel="noopener">Telegram</a>{% endif %}
       </li>
       {% empty %}<li class="empty">Відділи додаються через адмінку.</li>{% endfor %}
     </ul>
