@@ -167,7 +167,7 @@ h3 { font-size: 18px; }
 .dept p { color: var(--text-2); margin: 6px 0 14px; }
 .dept-person-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 16px; flex-wrap: wrap; margin: 0 0 6px; }
 .dept .dept-person { display: flex; flex-direction: column; gap: 2px; margin: 0; color: var(--text); }
-.dept-contact-line { margin: 0; display: flex; gap: 4px 12px; flex-wrap: wrap; justify-content: flex-end; text-align: right; }
+.dept-contact-line { margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
 .dept-contact-line a { color: var(--blue-dk); font-weight: 500; font-size: 14.5px; white-space: nowrap; }
 .dept-contact-line a:hover { text-decoration: underline; }
 .dept-person span { font-size: 13px; color: var(--text-2); }
@@ -316,7 +316,7 @@ h3 { font-size: 18px; }
   .wrap { width: min(1200px, 100% - 28px); }
   .hero-actions .btn, .office-actions .btn { width: 100%; }
   .dept-person-row { flex-direction: column; align-items: flex-start; }
-  .dept-contact-line { justify-content: flex-start; text-align: left; }
+  .dept-contact-line { align-items: flex-start; text-align: left; }
   .hero-facts { gap: 20px; }
   .partners { grid-template-columns: repeat(2, 1fr); }
   .logo-text { font-size: 15px; }
