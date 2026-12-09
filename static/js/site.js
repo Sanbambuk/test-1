@@ -18,6 +18,11 @@
     nav.addEventListener("click", function (e) {
       if (e.target.closest("a")) { nav.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); document.body.classList.remove("nav-open"); }
     });
+    document.addEventListener("click", function (e) {
+      if (!nav.classList.contains("is-open")) return;
+      if (e.target.closest("#nav") || e.target.closest(".burger")) return;
+      nav.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); document.body.classList.remove("nav-open");
+    });
   }
 
   // копіювання реквізитів в 1 клік

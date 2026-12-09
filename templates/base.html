@@ -15,7 +15,7 @@
 <link rel="icon" type="image/svg+xml" href="{% static 'img/logo-mark-sq.svg' %}">
 <link rel="icon" type="image/png" sizes="192x192" href="{% static 'img/icon-192.png' %}">
 <link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}">
-<link rel="stylesheet" href="{% static 'css/site.css' %}?v=34">
+<link rel="stylesheet" href="{% static 'css/site.css' %}?v=38">
 {% if request.resolver_match.url_name == 'home' %}<script>try{var n=performance.getEntriesByType("navigation")[0],t=n?n.type:"navigate",r=document.referrer&&new URL(document.referrer).origin===location.origin;if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(t==="reload"||!r)){document.documentElement.classList.add("intro-on");history.scrollRestoration="manual";window.scrollTo({top:0,left:0,behavior:"instant"});setTimeout(function(){document.documentElement.classList.remove("intro-on")},6000)}}catch(e){}</script>{% endif %}
 </head>
 <body>
@@ -32,6 +32,7 @@
       <a href="{% url 'home' %}#projects">Проєкти</a>
       <a href="{% url 'home' %}#departments">Відділи компанії</a>
       <a href="{% url 'home' %}#production-teaser">Власне виробництво</a>
+      <a href="{% url 'catalog' %}">Власний каталог</a>
       <a href="{% url 'home' %}#office">Наш офіс</a>
       <a href="{% url 'home' %}#requisites">Контакти</a>
       <a class="nav-cta" href="tel:+380934554556">Зв'язатися</a>
@@ -70,6 +71,6 @@
 </footer>
 
 {% include "partials/_lead_modal.html" %}
-<script src="{% static 'js/site.js' %}?v=34" defer></script>
+<script src="{% static 'js/site.js' %}?v=36" defer></script>
 </body>
 </html>

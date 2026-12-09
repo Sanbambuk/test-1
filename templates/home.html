@@ -23,7 +23,7 @@
     <figure class="hero-photo" id="hero-slides">
       <div class="hero-photo-frame">
         {% for p in hero_slides %}
-        <a class="hero-slide{% if forloop.first %} is-active{% endif %}" href="{% url 'project_detail' p.slug %}" data-caption="{{ p.title }}{% if p.developer %} · {{ p.developer.name }}{% endif %}" aria-label="{{ p.title }}: детальніше про об'єкт">
+        <a class="hero-slide{% if forloop.first %} is-active{% endif %}" href="#projects" data-caption="{{ p.title }}{% if p.developer %} · {{ p.developer.name }}{% endif %}" aria-label="{{ p.title }}: дивитися всі об'єкти">
           <img {% if forloop.first %}src{% else %}data-src{% endif %}="{{ p.cover.url }}" alt="{{ p.title }}" decoding="async"{% if forloop.first %} fetchpriority="high"{% endif %}>
         </a>
         {% endfor %}
