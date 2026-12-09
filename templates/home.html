@@ -143,7 +143,7 @@
           <p class="dept-person"><span>Контактна особа</span><strong>{{ d.contact_name }}</strong></p>
           <p class="dept-contact-line">
             {% if d.phone %}<a href="{{ d.tel_href }}">тел. {{ d.phone }}</a>{% endif %}
-            {% if d.email %}<a href="mailto:{{ d.email }}">{{ d.email }}</a>{% endif %}
+            {% if d.email %}<a href="mailto:{{ d.email }}">e-mail: {{ d.email }}</a>{% endif %}
           </p>
         </div>
         {% endif %}
