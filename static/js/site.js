@@ -43,38 +43,6 @@
     }
   });
 
-  // фільтр об'єктів за замовником
-  var grid = document.getElementById("project-grid");
-  if (grid) {
-    var cards = grid.querySelectorAll(".pcard");
-    var status = document.getElementById("project-filter-status");
-    var nameEl = document.getElementById("project-filter-name");
-    var emptyEl = document.getElementById("project-empty");
-    var partnerBtns = document.querySelectorAll(".partner");
-
-    function applyFilter(slug, name) {
-      var shown = 0;
-      cards.forEach(function (c) {
-        var ok = !slug || c.dataset.developer === slug;
-        c.hidden = !ok;
-        if (ok) shown++;
-      });
-      partnerBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(!!slug && b.dataset.partner === slug)); });
-      status.hidden = !slug;
-      if (slug) nameEl.textContent = name;
-      emptyEl.hidden = shown !== 0 || !slug;
-    }
-    partnerBtns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        var same = b.getAttribute("aria-pressed") === "true";
-        applyFilter(same ? "" : b.dataset.partner, b.dataset.name);
-        if (!same) document.getElementById("projects").scrollIntoView({ behavior: "smooth" });
-      });
-    });
-    var reset = document.getElementById("project-filter-reset");
-    if (reset) reset.addEventListener("click", function () { applyFilter("", ""); });
-  }
-
   // фільтр каталогу без перезавантаження
   var cgrid = document.getElementById("catalog-grid");
   if (cgrid) {

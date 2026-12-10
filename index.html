@@ -24,7 +24,7 @@
 <link rel="icon" type="image/svg+xml" href="/test-1/static/img/logo-mark-sq.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/test-1/static/img/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/test-1/static/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/test-1/static/css/site.css?v=41">
+<link rel="stylesheet" href="/test-1/static/css/site.css?v=43">
 <script>try{var n=performance.getEntriesByType("navigation")[0],t=n?n.type:"navigate",r=document.referrer&&new URL(document.referrer).origin===location.origin;if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(t==="reload"||!r)){document.documentElement.classList.add("intro-on");history.scrollRestoration="manual";window.scrollTo({top:0,left:0,behavior:"instant"});setTimeout(function(){document.documentElement.classList.remove("intro-on")},6000)}}catch(e){}</script>
 </head>
 <body>
@@ -195,10 +195,6 @@
 <section class="section section-alt" id="projects">
   <div class="wrap">
     <h2>Об'єкти, на яких ми працюємо</h2>
-    <div class="filter-status" id="project-filter-status" hidden>
-      <span>Показано об'єкти замовника: <strong id="project-filter-name"></strong></span>
-      <button type="button" class="link-btn" id="project-filter-reset">Показати всі</button>
-    </div>
     <ul class="grid grid-cards plain" id="project-grid">
       <li class="pcard" data-developer="dim">
   <a class="pcard-link" href="https://dim-bud.ua/project/metropolis" target="_blank" rel="noopener">
@@ -410,11 +406,49 @@
 
       
     </ul>
-    <p class="empty" id="project-empty" hidden>У цього замовника поки немає об'єктів на сайті.</p>
   </div>
 </section>
 
-
+<section class="section partners-section" id="partners">
+  <div class="wrap">
+    <h2>Наші замовники та партнери</h2>
+    <ul class="partners plain">
+      
+      <li class="partner" title="ДТЕК">
+        <img src="/test-1/media/partners/dtek.png" alt="Логотип партнера ДТЕК">
+      </li>
+      
+      <li class="partner" title="DIM">
+        <img src="/test-1/media/partners/dim.png" alt="Логотип партнера DIM">
+      </li>
+      
+      <li class="partner" title="GEOS">
+        <img src="/test-1/media/partners/geos.png" alt="Логотип партнера GEOS">
+      </li>
+      
+      <li class="partner" title="Інтергал-Буд">
+        <img src="/test-1/media/partners/intergal-bud.png" alt="Логотип партнера Інтергал-Буд">
+      </li>
+      
+      <li class="partner" title="Київобленерго">
+        <img src="/test-1/media/partners/kyivoblenergo.png" alt="Логотип партнера Київобленерго">
+      </li>
+      
+      <li class="partner" title="Київміськбуд">
+        <img src="/test-1/media/partners/kyivmiskbud.png" alt="Логотип партнера Київміськбуд">
+      </li>
+      
+      <li class="partner" title="Schneider Electric">
+        <span class="partner-name">Schneider Electric</span>
+      </li>
+      
+      <li class="partner" title="WOG">
+        <img src="/test-1/media/partners/wog.png" alt="Логотип партнера WOG">
+      </li>
+      
+    </ul>
+  </div>
+</section>
 
 <section class="section" id="departments">
   <div class="wrap">
@@ -589,7 +623,7 @@
 
 <dialog id="lead-modal" class="modal" aria-labelledby="lead-title">
   <form id="lead-form" method="post" action="/test-1/api/lead/" novalidate>
-    <input type="hidden" name="csrfmiddlewaretoken" value="MS21FkuswOx8eoCiKYh2QL8D5uN2jgoS8TRBMyklk56zJ1H09DS4TOxucOK1WeIM">
+    <input type="hidden" name="csrfmiddlewaretoken" value="CMikalb0wS0LMqW4Xv3N9jmiMFUBRRorI9ECaXqL6j69zayH0EojWRSeAwH0oBpr">
     <button class="modal-x" type="button" data-close aria-label="Закрити">×</button>
     <h2 id="lead-title">Залишити заявку</h2>
     <p class="modal-subject">Тема: <strong id="lead-subject-label">Загальне звернення</strong></p>
@@ -612,6 +646,6 @@
   </form>
 </dialog>
 
-<script src="/test-1/static/js/site.js?v=36" defer></script>
+<script src="/test-1/static/js/site.js?v=37" defer></script>
 </body>
 </html>
