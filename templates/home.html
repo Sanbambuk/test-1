@@ -99,37 +99,25 @@
 <section class="section section-alt" id="projects">
   <div class="wrap">
     <h2>Об'єкти, на яких ми працюємо</h2>
-    <div class="filter-status" id="project-filter-status" hidden>
-      <span>Показано об'єкти замовника: <strong id="project-filter-name"></strong></span>
-      <button type="button" class="link-btn" id="project-filter-reset">Показати всі</button>
-    </div>
     <ul class="grid grid-cards plain" id="project-grid">
       {% for p in projects %}{% include "partials/_project_card.html" %}
       {% empty %}<li class="empty">Об'єкти ще не додані.</li>{% endfor %}
     </ul>
-    <p class="empty" id="project-empty" hidden>У цього замовника поки немає об'єктів на сайті.</p>
   </div>
 </section>
 
-{% comment %}Блок «Наші замовники та партнери» прибрано з сайту за запитом. Щоб повернути — видаліть цей коментар і закриваючий тег endcomment нижче.
-<section class="section" id="partners">
+<section class="section partners-section" id="partners">
   <div class="wrap">
     <h2>Наші замовники та партнери</h2>
-    <p class="section-lead">Натисніть на картку, щоб побачити об'єкти цього замовника, або перейдіть на його сайт.</p>
     <ul class="partners plain">
       {% for pt in partners %}
-      <li class="partner-wrap">
-        <button type="button" class="partner" data-partner="{{ pt.slug }}" data-name="{{ pt.name }}" aria-pressed="false" title="Показати об'єкти: {{ pt.name }}">
-          {% if pt.logo %}<img src="{{ pt.logo.url }}" alt="Логотип партнера {{ pt.name }}">{% else %}<span class="partner-name">{{ pt.name }}</span>{% endif %}
-          <span class="partner-count">{% with n=pt.projects.count %}{% if n == 0 %}{{ pt.role|default:"Партнер" }}{% elif n == 1 %}1 об'єкт{% else %}{{ n }} об'єктів{% endif %}{% endwith %}</span>
-        </button>
-        {% if pt.website %}<a class="partner-site" href="{{ pt.website }}" target="_blank" rel="noopener" aria-label="Сайт {{ pt.name }} (нова вкладка)">Сайт ↗</a>{% endif %}
+      <li class="partner" title="{{ pt.name }}">
+        {% if pt.logo %}<img src="{{ pt.logo.url }}" alt="Логотип партнера {{ pt.name }}">{% else %}<span class="partner-name">{{ pt.name }}</span>{% endif %}
       </li>
       {% endfor %}
     </ul>
   </div>
 </section>
-{% endcomment %}
 
 <section class="section" id="departments">
   <div class="wrap">

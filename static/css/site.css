@@ -148,18 +148,12 @@ h3 { font-size: 18px; }
 .specs dd { margin: 0; text-align: right; font-weight: 500; }
 
 /* partners */
-.partners { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
-.partners li { display: flex; }
-.partner { width: 100%; height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 14px; cursor: pointer;
-  background: #fff; color: var(--text); border: 2px solid var(--line); box-shadow: var(--shadow); border-radius: var(--radius); font-family: var(--f-body);
-  transition: transform .25s, background .25s, border-color .25s, box-shadow .25s; }
-.partner img { max-height: 48px; width: auto; object-fit: contain; }
+.partners-section { background: linear-gradient(180deg, var(--bg-3), var(--bg) 65%); }
+.partners { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+.partner { height: 120px; display: flex; align-items: center; justify-content: center; padding: 14px 18px;
+  background: #fff; color: var(--text); border: 2px solid var(--line); box-shadow: var(--shadow); border-radius: var(--radius); font-family: var(--f-body); }
+.partner img { max-height: 58px; max-width: 100%; width: auto; object-fit: contain; }
 .partner-name { font: 600 17px var(--f-display); text-align: center; line-height: 1.2; }
-.partner-count { font-size: 12.5px; color: var(--text-2); }
-.partner:hover { transform: translateY(-4px); border-color: var(--sky); box-shadow: var(--shadow-hi); }
-.partner[aria-pressed="true"] { background: var(--bg-3); border-color: var(--blue); box-shadow: 0 0 0 3px rgba(14, 165, 233, .35); }
-.filter-status { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin: -16px 0 24px; padding: 12px 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
-.filter-status[hidden] { display: none; }
 
 /* departments, media cards */
 .dept { box-shadow: var(--shadow); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 6px; transition: border-color .2s; }
@@ -293,10 +287,6 @@ h3 { font-size: 18px; }
 
 /* картка: зовнішнє посилання поза основним <a> */
 .site-btn { margin-top: 10px; }
-
-/* партнери: посилання на сайт */
-.partner-wrap { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
-.partner-site { text-align: center; font-size: 13.5px; font-weight: 500; padding: 4px; }
 
 /* реквізити */
 .req-wrap { margin-top: 32px; }
