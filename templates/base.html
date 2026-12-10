@@ -6,8 +6,17 @@
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=yes">
-<title>{% block title %}Консенсус ТМ{% endblock %}</title>
-<meta name="description" content="{% block description %}Консенсус ТМ: проєктування та монтаж електромереж і інженерних систем під ключ по всій Україні — для енергетики, забудовників і промисловості. Власне виробництво щитового обладнання.{% endblock %}">
+<title>{{ meta_title|default:"Консенсус ТМ — проєктування та монтаж електромереж, Київ" }}</title>
+<meta name="description" content="{{ meta_description|default:"Проєктування та монтаж електромереж, інженерних систем і КТП під ключ по всій Україні. Власне виробництво щитового обладнання. Консенсус ТМ, Київ." }}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{{ SITE_URL }}{{ request.path }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ SITE_NAME }}">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="{{ SITE_URL }}{{ request.path }}">
+<meta property="og:title" content="{{ meta_title|default:"Консенсус ТМ — проєктування та монтаж електромереж, Київ" }}">
+<meta property="og:description" content="{{ meta_description|default:"Проєктування та монтаж електромереж, інженерних систем і КТП під ключ по всій Україні. Власне виробництво щитового обладнання. Консенсус ТМ, Київ." }}">
+{% if og_image %}<meta property="og:image" content="{{ SITE_URL }}{{ og_image }}">{% elif company.logo %}<meta property="og:image" content="{{ SITE_URL }}{{ company.logo.url }}">{% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">

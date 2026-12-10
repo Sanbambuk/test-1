@@ -24,7 +24,7 @@
       <div class="hero-photo-frame">
         {% for p in hero_slides %}
         <a class="hero-slide{% if forloop.first %} is-active{% endif %}" href="#projects" data-caption="{{ p.title }}{% if p.developer %} · {{ p.developer.name }}{% endif %}" aria-label="{{ p.title }}: дивитися всі об'єкти">
-          <img {% if forloop.first %}src{% else %}data-src{% endif %}="{{ p.cover.url }}" alt="{{ p.title }}" decoding="async"{% if forloop.first %} fetchpriority="high"{% endif %}>
+          <img {% if forloop.first %}src{% else %}data-src{% endif %}="{{ p.cover.url }}" alt="Об'єкт {{ p.title }}{% if p.developer %} ({{ p.developer.name }}){% endif %}: електромонтажні роботи Консенсус ТМ" decoding="async"{% if forloop.first %} fetchpriority="high"{% endif %}>
         </a>
         {% endfor %}
         <span class="hero-progress" aria-hidden="true"><i></i></span>
@@ -120,7 +120,7 @@
       {% for pt in partners %}
       <li class="partner-wrap">
         <button type="button" class="partner" data-partner="{{ pt.slug }}" data-name="{{ pt.name }}" aria-pressed="false" title="Показати об'єкти: {{ pt.name }}">
-          {% if pt.logo %}<img src="{{ pt.logo.url }}" alt="{{ pt.name }}">{% else %}<span class="partner-name">{{ pt.name }}</span>{% endif %}
+          {% if pt.logo %}<img src="{{ pt.logo.url }}" alt="Логотип партнера {{ pt.name }}">{% else %}<span class="partner-name">{{ pt.name }}</span>{% endif %}
           <span class="partner-count">{% with n=pt.projects.count %}{% if n == 0 %}{{ pt.role|default:"Партнер" }}{% elif n == 1 %}1 об'єкт{% else %}{{ n }} об'єктів{% endif %}{% endwith %}</span>
         </button>
         {% if pt.website %}<a class="partner-site" href="{{ pt.website }}" target="_blank" rel="noopener" aria-label="Сайт {{ pt.name }} (нова вкладка)">Сайт ↗</a>{% endif %}
@@ -166,7 +166,7 @@
     <ul class="grid grid-3 plain">
       {% for c in capabilities %}
       <li class="media-card">
-        {% if c.image %}<img src="{{ c.image.url }}" alt="{{ c.title }}" loading="lazy">{% endif %}
+        {% if c.image %}<img src="{{ c.image.url }}" alt="{{ c.title }} — власне виробництво Консенсус ТМ" loading="lazy">{% endif %}
         <div class="media-body"><h3>{{ c.title }}</h3><p>{{ c.description }}</p></div>
       </li>
       {% endfor %}

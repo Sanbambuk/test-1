@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% block title %}Власне виробництво — Консенсус ТМ{% endblock %}
 {% block content %}
 <section class="page-head">
   <div class="wrap">
@@ -16,7 +15,7 @@
     <ul class="prod-list plain">
       {% for c in capabilities %}
       <li class="prod">
-        {% if c.image %}<img src="{{ c.image.url }}" alt="{{ c.title }}" loading="lazy" width="1600" height="1000">{% endif %}
+        {% if c.image %}<img src="{{ c.image.url }}" alt="{{ c.title }} — виробництво щитового обладнання Консенсус ТМ" loading="lazy" width="1600" height="1000">{% endif %}
         <div>
           <h3>{{ c.title }}</h3>
           <p>{{ c.description }}</p>

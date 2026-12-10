@@ -66,3 +66,8 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# SEO: домен сайту для canonical-посилань, Open Graph і sitemap.xml.
+# TODO: після реєстрації домену замінити це значення на справжнє (напр. "https://konsensus-tm.com.ua") — без похилої риски в кінці.
+SITE_URL = "https://konsensus-tm.com.ua"
+SITE_NAME = "Консенсус ТМ"

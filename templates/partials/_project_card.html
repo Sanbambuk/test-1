@@ -1,7 +1,7 @@
 <li class="pcard" data-developer="{{ p.developer.slug|default:'' }}">
   <a class="pcard-link" href="{% if p.site_url %}{{ p.site_url }}{% else %}{{ p.get_absolute_url }}{% endif %}"{% if p.site_url %} target="_blank" rel="noopener"{% endif %}>
     <div class="pcard-photo">
-      {% if p.cover %}<img src="{{ p.cover.url }}" alt="{{ p.title }}" loading="lazy" width="1600" height="1000">{% endif %}
+      {% if p.cover %}<img src="{{ p.cover.url }}" alt="{{ p.title }}{% if p.developer %} ({{ p.developer.name }}){% endif %} — об'єкт компанії Консенсус ТМ" loading="lazy" width="1600" height="1000">{% endif %}
     </div>
     <div class="pcard-body">
       {% if p.badge_text %}<span class="badge">{{ p.badge_text }}</span>{% endif %}

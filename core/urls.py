@@ -9,4 +9,6 @@ urlpatterns = [
     path("catalog/", views.catalog, name="catalog"),
     path("contacts/", views.contacts, name="contacts"),
     path("api/lead/", views.lead_create, name="lead_create"),
+    path("robots.txt", views.robots_txt, name="robots_txt"),
+    path("sitemap.xml", views.sitemap_xml, name="sitemap_xml"),
 ]

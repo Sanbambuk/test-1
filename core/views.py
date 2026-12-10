@@ -1,5 +1,7 @@
-from django.http import JsonResponse
+from django.conf import settings
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, render
+from django.template.loader import render_to_string
 from django.views.decorators.http import require_POST
 
 from .forms import LeadForm
@@ -49,19 +51,34 @@ def home(request):
         "departments": Department.objects.exclude(slug="zagalnobudivelnyi"),
         "capabilities": ProductionCapability.objects.all()[:3],
         "catalog_preview": Product.objects.filter(is_published=True).select_related("category")[:4],
+        "meta_title": "Консенсус ТМ — проєктування та монтаж електромереж, Київ",
+        "meta_description": "Проєктування та монтаж електромереж, інженерних систем і КТП під ключ по всій Україні. Власне виробництво щитового обладнання. Консенсус ТМ, Київ.",
     })
 
 
 def project_detail(request, slug):
     project = get_object_or_404(Project.objects.select_related("developer"), slug=slug, is_published=True)
     others = ordered_projects(exclude_pk=project.pk)[:4]
-    return render(request, "project_detail.html", {"project": project, "photos": project.photos.all(), "others": others})
+    dev_part = " (%s)" % project.developer.name if project.developer else ""
+    return render(request, "project_detail.html", {
+        "project": project,
+        "photos": project.photos.all(),
+        "others": others,
+        "meta_title": "%s — Консенсус ТМ" % project.title,
+        "meta_description": (
+            "Електромонтажні роботи на об'єкті %s%s — проєктування та монтаж інженерних систем від Консенсус ТМ."
+            % (project.title, dev_part)
+        )[:155],
+        "og_image": project.cover.url if project.cover else "",
+    })
 
 
 def production(request):
     return render(request, "production.html", {
         "capabilities": ProductionCapability.objects.all(),
         "steps": QualityStep.objects.all(),
+        "meta_title": "Власне виробництво — Консенсус ТМ",
+        "meta_description": "Власне виробництво щитового обладнання та КТП: виготовлення, монтаж і пусконалагодження під контролем власних інженерів. Консенсус ТМ.",
     })
 
 
@@ -69,11 +86,38 @@ def catalog(request):
     return render(request, "catalog.html", {
         "categories": Category.objects.all(),
         "products": Product.objects.filter(is_published=True).select_related("category"),
+        "meta_title": "Власний каталог — Консенсус ТМ",
+        "meta_description": "Каталог готових рішень: розподільні щити, КТП, вузли обліку власного виробництва. Замовлення під ключ по всій Україні — Консенсус ТМ.",
     })
 
 
 def contacts(request):
-    return render(request, "contacts.html")
+    return render(request, "contacts.html", {
+        "meta_title": "Контакти та реквізити — Консенсус ТМ",
+        "meta_description": "Контакти, реквізити та адреса офісу компанії Консенсус ТМ — проєктування, монтаж електромереж та інженерних систем у Києві.",
+    })
+
+
+def robots_txt(request):
+    lines = [
+        "User-agent: *",
+        "Allow: /",
+        "Sitemap: %s/sitemap.xml" % settings.SITE_URL,
+    ]
+    return HttpResponse("\n".join(lines), content_type="text/plain; charset=utf-8")
+
+
+def sitemap_xml(request):
+    pages = [
+        {"loc": "/", "priority": "1.0"},
+        {"loc": "/production/", "priority": "0.8"},
+        {"loc": "/catalog/", "priority": "0.8"},
+        {"loc": "/contacts/", "priority": "0.5"},
+    ]
+    for p in ordered_projects():
+        pages.append({"loc": "/projects/%s/" % p.slug, "priority": "0.7"})
+    xml = render_to_string("sitemap.xml", {"pages": pages, "SITE_URL": settings.SITE_URL})
+    return HttpResponse(xml, content_type="application/xml; charset=utf-8")
 
 
 @require_POST

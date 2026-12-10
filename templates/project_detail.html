@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% block title %}{{ project.title }} — Консенсус ТМ{% endblock %}
 {% block content %}
 <section class="page-head">
   <div class="wrap">
@@ -13,7 +12,7 @@
 <section class="section">
   <div class="wrap detail-grid">
     <div>
-      {% if project.cover %}<img class="detail-cover" src="{{ project.cover.url }}" alt="{{ project.title }}" width="1600" height="1000">{% endif %}
+      {% if project.cover %}<img class="detail-cover" src="{{ project.cover.url }}" alt="{{ project.title }}{% if project.developer %} ({{ project.developer.name }}){% endif %} — електромонтажні роботи Консенсус ТМ" width="1600" height="1000">{% endif %}
       {% if project.description %}<p class="detail-text">{{ project.description }}</p>{% endif %}
       <h2 class="h3">Виконані роботи «Консенсус ТМ»</h2>
       <ul class="works">
