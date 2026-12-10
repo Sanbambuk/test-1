@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://konsensus-tm.com.ua/sitemap.xml
