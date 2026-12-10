@@ -10,6 +10,19 @@ from .models import (Category, Department, Partner, Product, ProductionCapabilit
 DEVELOPER_PRIORITY = {"dim": 0, "geos": 1}
 
 
+def interleave_by_developer(items):
+    """Чергує об'єкти по забудовниках (DIM, GEOS, DIM, GEOS, ...), а не підряд одним забудовником."""
+    from itertools import zip_longest
+    groups = {}
+    for p in items:
+        key = p.developer.slug if p.developer else "_other"
+        groups.setdefault(key, []).append(p)
+    result = []
+    for row in zip_longest(*groups.values()):
+        result.extend(p for p in row if p is not None)
+    return result
+
+
 def ordered_projects(exclude_pk=None):
     qs = Project.objects.filter(is_published=True).select_related("developer")
     if exclude_pk:
@@ -22,8 +35,10 @@ def home(request):
     projects = ordered_projects()
     hero_project = next((p for p in projects if p.slug == "a136-highlight-house" and p.cover), None)
     # у слайдшоу — лише об'єкти зі справжніми фото (вони мають посилання на сайт забудовника); A136 — першим
-    hero_slides = [p for p in projects if p.cover and p.site_url]
-    hero_slides.sort(key=lambda p: p.slug != "a136-highlight-house")
+    hero_candidates = [p for p in projects if p.cover and p.site_url]
+    pinned = [p for p in hero_candidates if p.slug == "a136-highlight-house"]
+    rest = [p for p in hero_candidates if p.slug != "a136-highlight-house"]
+    hero_slides = pinned + interleave_by_developer(rest)
     partners = Partner.objects.all()
     return render(request, "home.html", {
         "services": Service.objects.all(),

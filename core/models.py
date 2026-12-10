@@ -82,7 +82,8 @@ class CompanyInfo(models.Model):
         rows = [
             ("Повна назва", self.name), ("Адреса", self.address), ("Код ЄДРПОУ", self.edrpou),
             ("р/р", ("%s в %s" % (self.iban1, self.bank1)) if self.iban1 else ""),
-            ("Свідоцтво платника ПДВ №", self.vat_cert), ("ІПН", self.ipn), ("Керівник", self.director),
+            ("Свідоцтво платника ПДВ №", self.vat_cert), ("ІПН", self.ipn),
+            ("Керівник", self.director.replace("Директор ", "", 1) if self.director else self.director),
         ]
         return "\n".join("%s: %s" % (k, v) for k, v in rows if v)
 

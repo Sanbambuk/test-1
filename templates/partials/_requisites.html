@@ -10,7 +10,7 @@
     {% if company.iban1 %}<div><dt>Рахунок</dt><dd>{{ company.iban1 }} в {{ company.bank1 }}</dd></div>{% endif %}
     {% if company.vat_cert %}<div><dt>Свідоцтво платника ПДВ №</dt><dd>{{ company.vat_cert }}</dd></div>{% endif %}
     {% if company.ipn %}<div><dt>ІПН</dt><dd>{{ company.ipn }}</dd></div>{% endif %}
-    {% if company.director %}<div><dt>Керівник</dt><dd>{{ company.director }}</dd></div>{% endif %}
+    {% if company.director %}<div><dt>Керівник</dt><dd>{{ company.director|cut:"Директор " }}</dd></div>{% endif %}
   </dl>
   <p class="copy-status small" role="status" aria-live="polite"></p>
 </div>

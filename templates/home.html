@@ -182,7 +182,7 @@
         <h3>{{ company.name }}</h3>
         <dl>
           <dt>Код ЄДРПОУ</dt><dd>{{ company.edrpou }}</dd>
-          {% if company.director %}<dt>Керівник</dt><dd>{{ company.director }}</dd>{% endif %}
+          {% if company.director %}<dt>Керівник</dt><dd>{{ company.director|cut:"Директор " }}</dd>{% endif %}
           <dt>Адреса</dt><dd>{{ company.address }}</dd>
           <dt>Графік роботи</dt><dd>{{ company.work_hours }}{% if company.work_hours_note %}<br><span class="muted">{{ company.work_hours_note }}</span>{% endif %}</dd>
         </dl>
