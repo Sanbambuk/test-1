@@ -7,8 +7,9 @@
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div>
-      <h1>Проєктуємо та монтуємо електромережі й інженерні системи по всій Україні</h1>
-      <p class="hero-line">Від технічних умов до введення в експлуатацію</p>
+      <h1>Комплексні інженерні рішення у сфері електропостачання</h1>
+      <p class="hero-desc">Проєктування, виготовлення електротехнічного обладнання та виконання електромонтажних робіт на об'єктах житлового, комерційного та промислового призначення по всій Україні.</p>
+      <p class="hero-line">Від отримання технічних умов до введення об'єкта в експлуатацію</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="tel:+380934554556">Отримати консультацію</a>
         <a class="btn btn-ghost" href="#projects">Дивитися об'єкти</a>
@@ -67,16 +68,16 @@
 
 <section class="turnkey" id="turnkey">
   <div class="wrap">
-    <h2>Об'єкт під ключ</h2>
-    <p class="section-lead">Один підрядник веде об'єкт від креслення до ввімкненого світла. Ви отримуєте швидко готову систему.</p>
+    <h2>Комплексна реалізація об'єктів під ключ</h2>
+    <p class="section-lead">Забезпечуємо повний цикл реалізації проєктів електропостачання — від розроблення проєктної документації до введення об'єкта в експлуатацію. Комплексний підхід гарантує узгодженість усіх етапів робіт та єдину відповідальність за результат.</p>
     <ol class="tk-steps">
-      <li class="tk-step"><span class="tk-num" aria-hidden="true">1</span><h3>Проєктуємо</h3><p>Розробляємо документацію стадій П та Р під завдання замовника.</p></li>
-      <li class="tk-step"><span class="tk-num" aria-hidden="true">2</span><h3>Погоджуємо</h3><p>Проходимо погодження із замовником, мережевими та експлуатуючими організаціями.</p></li>
-      <li class="tk-step"><span class="tk-num" aria-hidden="true">3</span><h3>Виготовляємо</h3><p>Збираємо обладнання та металоконструкції на власному виробництві, без посередників і черг.</p></li>
-      <li class="tk-step"><span class="tk-num" aria-hidden="true">4</span><h3>Монтуємо</h3><p>Власні бригади ведуть монтаж за проєктом, без лишніх дзвінків.</p></li>
-      <li class="tk-step"><span class="tk-num" aria-hidden="true">5</span><h3>Здаємо</h3><p>Випробування, документація, запуск. Ви приймаєте об'єкт, який уже працює.</p></li>
+      <li class="tk-step"><span class="tk-num" aria-hidden="true">1</span><h3>Проєктування</h3><p>Розробляємо проєктну та робочу документацію відповідно до технічних умов, чинних нормативних вимог і завдання замовника.</p></li>
+      <li class="tk-step"><span class="tk-num" aria-hidden="true">2</span><h3>Погодження</h3><p>Забезпечуємо супровід та погодження проєктної документації із замовником, операторами систем розподілу та експлуатаційними організаціями.</p></li>
+      <li class="tk-step"><span class="tk-num" aria-hidden="true">3</span><h3>Виготовлення</h3><p>Виготовляємо електротехнічне обладнання та металоконструкції на власній виробничій базі відповідно до проєктних рішень.</p></li>
+      <li class="tk-step"><span class="tk-num" aria-hidden="true">4</span><h3>Монтаж</h3><p>Виконуємо комплекс електромонтажних та будівельно-монтажних робіт власними кваліфікованими фахівцями.</p></li>
+      <li class="tk-step"><span class="tk-num" aria-hidden="true">5</span><h3>Введення в експлуатацію</h3><p>Проводимо випробування, пусконалагоджувальні роботи, оформлюємо виконавчу документацію та забезпечуємо супровід введення об'єкта в експлуатацію.</p></li>
     </ol>
-    <a class="btn btn-primary tk-cta" href="tel:+380934554556">Обговорити ваш об'єкт</a>
+    <a class="btn btn-primary tk-cta" href="tel:+380934554556">Обговорити реалізацію проєкту</a>
   </div>
 </section>
 
@@ -90,6 +91,19 @@
         <span class="tile-icon" aria-hidden="true">{{ s.icon|icon }}</span>
         <h3>{{ s.title }}</h3>
         <p>{{ s.description }}</p>
+        {% if s.details_intro or s.details_item_list %}
+        <details class="tile-more">
+          <summary>Детальніше</summary>
+          <div class="tile-more-body">
+            {% if s.details_intro %}<p>{{ s.details_intro }}</p>{% endif %}
+            {% if s.details_item_list %}
+            <ul>
+              {% for item in s.details_item_list %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+        </details>
+        {% endif %}
       </li>
       {% empty %}<li class="empty">Послуги додаються через адмінку.</li>{% endfor %}
     </ul>

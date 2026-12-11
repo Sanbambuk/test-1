@@ -93,6 +93,8 @@ class Service(models.Model):
     description = models.TextField("Опис")
     icon = models.CharField("Іконка (емодзі/символ)", max_length=8, blank=True, default="◆")
     order = models.PositiveIntegerField("Порядок", default=0)
+    details_intro = models.TextField("Детальніше: вступний абзац", blank=True, default="")
+    details_items = models.TextField("Детальніше: пункти списку (кожен з нового рядка)", blank=True, default="")
 
     class Meta:
         ordering = ["order", "id"]
@@ -101,6 +103,10 @@ class Service(models.Model):
 
     def __str__(self):
         return self.title
+
+    @property
+    def details_item_list(self):
+        return [line.strip() for line in self.details_items.splitlines() if line.strip()]
 
 
 class Partner(models.Model):
