@@ -43,6 +43,36 @@
     }
   });
 
+  // синхронне відкриття/закриття "Детальніше" в межах одного ряду карток
+  var moreEls = Array.prototype.slice.call(document.querySelectorAll(".tile-more"));
+  if (moreEls.length) {
+    var syncingMore = false;
+    var updateMoreLabel = function (el) {
+      var label = el.querySelector(".tile-more-label");
+      if (label) label.textContent = el.open ? "Згорнути" : "Детальніше";
+    };
+    moreEls.forEach(updateMoreLabel);
+    moreEls.forEach(function (el) {
+      el.addEventListener("toggle", function () {
+        updateMoreLabel(el);
+        if (syncingMore) return;
+        syncingMore = true;
+        var tile = el.closest(".tile");
+        var top = tile ? tile.getBoundingClientRect().top : null;
+        moreEls.forEach(function (other) {
+          if (other === el || top === null) return;
+          var otherTile = other.closest(".tile");
+          var otherTop = otherTile ? otherTile.getBoundingClientRect().top : null;
+          if (otherTop !== null && Math.abs(otherTop - top) < 12) {
+            other.open = el.open;
+            updateMoreLabel(other);
+          }
+        });
+        syncingMore = false;
+      });
+    });
+  }
+
   // фільтр каталогу без перезавантаження
   var cgrid = document.getElementById("catalog-grid");
   if (cgrid) {
