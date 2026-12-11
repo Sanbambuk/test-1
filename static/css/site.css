@@ -125,16 +125,26 @@ h3 { font-size: 18px; }
 .tile:hover { border-color: var(--sky); transform: translateY(-3px); box-shadow: var(--shadow-hi); }
 .tile h3 { margin: 12px 0 10px; }
 .tile p { margin: 0; color: var(--text-2); font-size: 15px; }
+.tile > p { min-height: 96px; }
 .tile-icon { font-size: 26px; line-height: 1; }
-.tile-more { margin-top: auto; padding-top: 14px; text-align: right; }
-.tile-more summary { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; color: var(--blue); font: 600 14px var(--f-body); list-style: none; user-select: none; }
+.tile-more { margin-top: 14px; text-align: right; display: flex; flex-direction: column; flex: 1; }
+.tile-more summary { order: 2; margin-top: auto; align-self: flex-end; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; color: var(--blue); font: 600 14px var(--f-body); list-style: none; user-select: none; }
 .tile-more summary::-webkit-details-marker { display: none; }
 .tile-more summary::after { content: "▾"; font-size: 11px; transition: transform .2s; }
 .tile-more[open] summary::after { transform: rotate(180deg); }
 .tile-more summary:hover { color: var(--blue-dk); }
-.tile-more-body { margin-top: 10px; text-align: left; }
+.tile-more-body { order: 1; margin-top: 0; text-align: left; }
 .tile-more-body p { color: var(--text-2); font-size: 14.5px; margin: 0 0 8px; }
 .tile-more-body ul { margin: 0; padding-left: 18px; color: var(--text-2); font-size: 14.5px; display: grid; gap: 4px; }
+/* одна кнопка "Детальніше" на групу карток, які відкриваються синхронно (решта керуються нею) */
+@media (min-width: 1101px) {
+  #services .tile:nth-child(1) > .tile-more > summary,
+  #services .tile:nth-child(2) > .tile-more > summary,
+  #services .tile:nth-child(3) > .tile-more > summary { display: none; }
+}
+@media (min-width: 640px) and (max-width: 1100px) {
+  #services .tile:nth-child(odd) > .tile-more > summary { display: none; }
+}
 
 /* cards: project / product */
 .pcard { box-shadow: var(--shadow); background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, border-color .25s, box-shadow .25s; }

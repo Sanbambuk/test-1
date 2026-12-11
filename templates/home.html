@@ -93,7 +93,7 @@
         <p>{{ s.description }}</p>
         {% if s.details_intro or s.details_item_list %}
         <details class="tile-more">
-          <summary>Детальніше</summary>
+          <summary><span class="tile-more-label">Детальніше</span></summary>
           <div class="tile-more-body">
             {% if s.details_intro %}<p>{{ s.details_intro }}</p>{% endif %}
             {% if s.details_item_list %}
